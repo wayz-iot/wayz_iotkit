@@ -30,7 +30,7 @@
 cd C:/Users/admin/zhaoyii.github.com/wayz_iotkit
 git checkout master && git pull --ff-only
 
-# 编译矩阵(4.1/5.0/5.1/5.2/6.0 + SIM/NO_WLAN/COORD)应零警告
+# 编译矩阵(4.1/5.0/5.1/5.2/5.4 master + SIM/NO_WLAN/COORD)应零警告
 gcc -fsyntax-only -Wall -Wextra -I <stub>/inc -I inc src/wayz_pos.c
 
 # 主机端回归 + 变异测试
@@ -70,7 +70,7 @@ git add inc/wayz_pos.h && git commit -m "版本宏对齐 v1.1.1"
 # 2) 打注释 tag(带发布说明)
 git tag -a v1.1.1 -m "wayz_iotkit v1.1.1
 
-- 适配 RT-Thread 5.x/6.0(webclient 新旧 API、事件驱动扫描、WLAN 头文件更名)
+- 适配 RT-Thread 5.x（含 5.4 master）(webclient 新旧 API、事件驱动扫描、WLAN 头文件更名)
 - 修复 26 处内存与返回值缺陷(堆越界/free 字面量/分配器不匹配/char 无符号等)
 - 只保留 track_points 链路, 移除设备注册
 - 坐标换算交给云端 response_sprf, 本地换算工具模块按需编译
@@ -345,7 +345,7 @@ git ls-remote https://github.com/wayz-iot/wayz_iotkit.git v1.1.1
 
 | 步骤 | 结果 |
 |------|------|
-| ① 发布前检查 · 编译矩阵 | RT-Thread 4.1/5.0/5.1/5.2/6.0 + SIM/NO_WLAN —— **全部零警告** |
+| ① 发布前检查 · 编译矩阵 | RT-Thread 4.1/5.0/5.1/5.2 + 5.4(master 实测) + SIM/NO_WLAN —— **全部零警告** |
 | ① 发布前检查 · 主机端回归 | **全部通过**，live allocations: 0，guard broken: 0 |
 | ① 发布前检查 · 变异测试 | **10/10 变异体全部被抓住** |
 | ① 发布前检查 · 端到端(mock) | 通过：URL / 请求头 / 请求体 / 响应解析 / 定点格式化输出均正确 |
